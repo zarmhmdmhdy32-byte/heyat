@@ -1,0 +1,115 @@
+```html
+<!doctype html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>جلسات هفتگی</title>
+
+    <link rel="icon" href="../images/logo.png">
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+<main class="wrap">
+
+    <div class="head">
+
+        <div>
+            <a class="back" href="../index.html">
+                ← بازگشت به انتخاب بخش‌ها
+            </a>
+
+            <span class="kicker">
+                گالری محفل
+            </span>
+
+            <h2>
+                جلسات هفتگی
+            </h2>
+        </div>
+
+        <p>
+            تصاویر جلسات هفتگی هیئت
+        </p>
+
+    </div>
+
+
+    <!-- گالری عکس‌ها -->
+    <div id="gallery" class="gallery">
+
+        <div class="item" onclick="light('../images/jalase.png', 'جلسات هفتگی')">
+
+            <img
+                src="../images/jalase.png"
+                alt="جلسات هفتگی"
+                loading="lazy"
+            >
+
+        </div>
+
+    </div>
+
+
+    <!-- اگر عکسی وجود نداشت -->
+    <div id="empty" class="empty" style="display:none;">
+        هنوز عکسی در گالری قرار نگرفته است.
+    </div>
+
+</main>
+
+
+<!-- نمایش عکس به صورت بزرگ -->
+<div id="lightbox">
+
+    <button onclick="closeLightbox()">
+        ×
+    </button>
+
+    <img id="bigimg" src="" alt="">
+
+    <p id="cap"></p>
+
+</div>
+
+
+<script>
+
+function light(url, name) {
+
+    document.getElementById("bigimg").src = url;
+
+    document.getElementById("cap").textContent = name;
+
+    document.getElementById("lightbox").classList.add("open");
+
+}
+
+
+function closeLightbox() {
+
+    document.getElementById("lightbox").classList.remove("open");
+
+}
+
+
+document.getElementById("lightbox").addEventListener("click", function(e) {
+
+    if (e.target === this) {
+
+        closeLightbox();
+
+    }
+
+});
+
+
+</script>
+
+</body>
+</html>
+```

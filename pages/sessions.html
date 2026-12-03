@@ -1,0 +1,114 @@
+```html
+<!doctype html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+
+    <title>برنامه هیئت</title>
+
+    <link rel="icon" href="../images/logo.png">
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+<main class="wrap">
+
+    <div class="head">
+
+        <div>
+
+            <a class="back" href="../index.html">
+                ← بازگشت به انتخاب بخش‌ها
+            </a>
+
+            <span class="kicker">
+                اطلاعیه‌های هیئت
+            </span>
+
+            <h2>
+                برنامه هیئت
+            </h2>
+
+        </div>
+
+        <p>
+            برنامه و اطلاعیه‌های هیئت
+        </p>
+
+    </div>
+
+
+    <!-- عکس برنامه هیئت -->
+    <div id="gallery" class="gallery">
+
+        <div class="item"
+             onclick="light('../images/jalase.png', 'برنامه هیئت')">
+
+            <img
+                src="../images/jalase.png"
+                alt="برنامه هیئت"
+                loading="lazy"
+            >
+
+        </div>
+
+    </div>
+
+
+    <div id="empty" class="empty" style="display:none;">
+        هنوز عکسی در پوشه images قرار نگرفته است.
+    </div>
+
+</main>
+
+
+<!-- نمایش عکس به صورت بزرگ -->
+<div id="lightbox">
+
+    <button onclick="closeLightbox()">
+        ×
+    </button>
+
+    <img id="bigimg" src="" alt="">
+
+    <p id="cap"></p>
+
+</div>
+
+
+<script>
+
+function light(url, name) {
+
+    document.getElementById("bigimg").src = url;
+
+    document.getElementById("cap").textContent = name;
+
+    document.getElementById("lightbox").classList.add("open");
+
+}
+
+
+function closeLightbox() {
+
+    document.getElementById("lightbox").classList.remove("open");
+
+}
+
+
+document.getElementById("lightbox").addEventListener("click", function(e) {
+
+    if (e.target === this) {
+        closeLightbox();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
+```
