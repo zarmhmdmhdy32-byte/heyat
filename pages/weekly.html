@@ -1,4 +1,4 @@
-```html
+
 <!doctype html>
 <html lang="fa" dir="rtl">
 
@@ -38,22 +38,34 @@
 
     </div>
 
-
     <!-- گالری عکس‌ها -->
     <div id="gallery" class="gallery">
 
-        <div class="item" onclick="light('../images/jalase.png', 'جلسات هفتگی')">
+        <div class="item" onclick="light('../images/molodi.jpg', 'مولودی')">
+            <img src="../images/molodi.jpg" alt="مولودی" loading="lazy">
+        </div>
 
-            <img
-                src="../images/jalase.png"
-                alt="جلسات هفتگی"
-                loading="lazy"
-            >
+        <div class="item" onclick="light('../images/molodi1.jpg', 'مولودی ۱')">
+            <img src="../images/molodi1.jpg" alt="مولودی ۱" loading="lazy">
+        </div>
 
+        <div class="item" onclick="light('../images/molodi2.jpg', 'مولودی ۲')">
+            <img src="../images/molodi2.jpg" alt="مولودی ۲" loading="lazy">
+        </div>
+
+        <div class="item" onclick="light('../images/molodi3.jpg', 'مولودی ۳')">
+            <img src="../images/molodi3.jpg" alt="مولودی ۳" loading="lazy">
+        </div>
+
+        <div class="item" onclick="light('../images/molodi4.jpg', 'مولودی ۴')">
+            <img src="../images/molodi4.jpg" alt="مولودی ۴" loading="lazy">
+        </div>
+
+        <div class="item" onclick="light('../images/molodi5.jpg', 'مولودی ۵')">
+            <img src="../images/molodi5.jpg" alt="مولودی ۵" loading="lazy">
         </div>
 
     </div>
-
 
     <!-- اگر عکسی وجود نداشت -->
     <div id="empty" class="empty" style="display:none;">
@@ -61,7 +73,6 @@
     </div>
 
 </main>
-
 
 <!-- نمایش عکس به صورت بزرگ -->
 <div id="lightbox">
@@ -76,7 +87,6 @@
 
 </div>
 
-
 <script>
 
 function light(url, name) {
@@ -89,27 +99,21 @@ function light(url, name) {
 
 }
 
-
 function closeLightbox() {
 
     document.getElementById("lightbox").classList.remove("open");
 
 }
 
-
 document.getElementById("lightbox").addEventListener("click", function(e) {
 
     if (e.target === this) {
-
         closeLightbox();
-
     }
 
 });
-
 
 </script>
 
 </body>
 </html>
-```
