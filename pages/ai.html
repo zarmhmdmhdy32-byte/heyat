@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b12">
+<title>هوش مصنوعی هیئت | بیرق معظم مجانین الحسین</title>
+<link rel="icon" href="../images/logo.png"><link rel="stylesheet" href="../style.css">
+<style>
+.ai-page{min-height:100vh;background:radial-gradient(circle at 80% 8%,#d7a74415,transparent 34%),var(--bg);padding-bottom:60px}
+.ai-top{padding:25px 0 17px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line)}
+.ai-brand{display:flex;align-items:center;gap:12px}.ai-brand img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:1px solid #d7a74488}
+.ai-brand b{display:block;color:var(--gold2);font-size:14px}.ai-brand small{color:var(--muted);font-size:10px}
+.ai-back{color:var(--gold2);text-decoration:none;border:1px solid var(--line);padding:8px 13px;font-size:11px}
+.ai-intro{text-align:center;padding:42px 0 25px}.ai-intro h1{font:400 clamp(36px,6vw,58px) Amiri,serif;color:var(--gold2);margin:8px 0}.ai-intro p{color:#938b80;font-size:12px;margin:0}
+.ai-layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:16px;align-items:start}
+.ai-chat,.ai-side{background:linear-gradient(145deg,#11161e,#090c12);border:1px solid var(--line);box-shadow:0 20px 55px #0006}
+.ai-chat{min-width:0}.ai-head{padding:15px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}.ai-head strong{font-size:13px;color:var(--gold2)}.ai-head span{font-size:10px;color:#b9a06b}
+.ai-messages{height:440px;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:14px}
+.ai-msg{display:flex;gap:9px;max-width:90%;animation:aiIn .2s ease}.ai-msg.user{align-self:flex-start;flex-direction:row-reverse}.ai-msg.bot{align-self:flex-end}
+@keyframes aiIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.ai-avatar{width:32px;height:32px;flex:0 0 32px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:#201a10;color:var(--gold2)}
+.ai-msg.user .ai-avatar{background:#15232a;color:#a9d7d1}
+.ai-bubble{padding:10px 13px;font-size:12px;line-height:2;white-space:pre-wrap;overflow-wrap:anywhere;background:#151a22;border:1px solid #d7a74418;color:#e9e2d6}
+.ai-msg.user .ai-bubble{background:#182027;border-color:#7c9e8b30}
+.ai-compose{display:flex;gap:9px;padding:13px;border-top:1px solid var(--line);background:#080b10}
+.ai-compose input{min-width:0;flex:1;background:#111720;border:1px solid #d7a74430;color:#f3eee5;padding:12px 14px;font:12px Vazirmatn,Tahoma,sans-serif;outline:none}
+.ai-compose input:focus{border-color:var(--gold)}.ai-send{background:linear-gradient(135deg,#b98020,#e5bd60);border:0;color:#100d07;padding:0 20px;font:700 12px Vazirmatn,sans-serif;cursor:pointer}
+.ai-side{padding:17px}.ai-side h3{font:400 23px Amiri;color:var(--gold2);margin:0 0 5px}.ai-side p{font-size:10px;color:#817a70;margin:0 0 13px}
+.ai-group{border-top:1px solid #fff1;padding-top:12px;margin-top:12px}.ai-group h4{font-size:11px;color:var(--gold);margin:0 0 9px}
+.ai-chips{display:flex;flex-wrap:wrap;gap:7px}.ai-chip{background:#111720;border:1px solid #d7a74424;color:#c9c0b2;padding:7px 9px;font:10px Vazirmatn,sans-serif;cursor:pointer}
+.ai-chip:hover{border-color:var(--gold);color:var(--gold2)}.ai-note{margin-top:14px;padding:11px;border:1px solid #d7a74420;color:#82796d;font-size:10px;line-height:2}
+.ai-footer{text-align:center;color:#625c53;font-size:9px;margin-top:25px}
+@media(max-width:800px){.ai-layout{grid-template-columns:1fr}.ai-side{order:2}.ai-messages{height:52vh;min-height:330px}}
+@media(max-width:480px){.ai-top{align-items:flex-start}.ai-brand img{width:40px;height:40px}.ai-back{padding:7px 9px}.ai-messages{padding:13px}.ai-msg{max-width:97%}.ai-compose{padding:9px}.ai-send{padding:0 13px}}
+
+/* Premium visual layer */
+.ai-page{
+ background:
+ radial-gradient(ellipse at 12% 18%,rgba(30,110,104,.17),transparent 34%),
+ radial-gradient(ellipse at 88% 5%,rgba(215,167,68,.19),transparent 38%),
+ linear-gradient(145deg,#07090f 0%,#0c111a 48%,#080a10 100%);
+}
+.ai-page:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;
+ background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+ background-size:38px 38px;mask-image:linear-gradient(to bottom,black,transparent 85%);z-index:0}
+.ai-page>.wrap{position:relative;z-index:1}
+.ai-top{backdrop-filter:blur(14px);border-bottom-color:#d7a74435}
+.ai-brand img{box-shadow:0 0 24px #d7a74430}
+.ai-back{border-radius:12px;background:#ffffff06;transition:.2s}
+.ai-back:hover{background:#d7a74416;transform:translateY(-2px)}
+.ai-intro{padding:52px 0 34px}
+.ai-intro h1{font-size:clamp(40px,7vw,68px);text-shadow:0 0 34px #d7a74435;letter-spacing:-1px}
+.ai-intro p{font-size:13px}
+.ai-layout{grid-template-columns:minmax(0,1fr) 290px;gap:20px}
+.ai-chat,.ai-side{border-radius:22px;overflow:hidden;border-color:#d7a74438;
+ background:linear-gradient(145deg,rgba(20,26,36,.96),rgba(8,11,18,.97));
+ box-shadow:0 24px 70px #0009, inset 0 1px #ffffff08}
+.ai-head{padding:18px 20px;background:linear-gradient(90deg,#d7a7440d,transparent)}
+.ai-head strong{font-size:14px}
+.ai-head span:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#49c78b;box-shadow:0 0 10px #49c78b;margin-left:7px}
+.ai-messages{height:480px;padding:22px;background:radial-gradient(ellipse at 50% 0%,#d7a74408,transparent 60%)}
+.ai-msg{max-width:88%;gap:11px}
+.ai-avatar{width:36px;height:36px;flex-basis:36px;font-size:16px;box-shadow:0 5px 16px #0005}
+.ai-bubble{border-radius:16px 4px 16px 16px;padding:12px 15px;font-size:13px;line-height:2.05;box-shadow:0 7px 20px #0002}
+.ai-msg.user .ai-bubble{border-radius:4px 16px 16px 16px;background:linear-gradient(135deg,#17302e,#17232b);border-color:#6bb7a344}
+.ai-compose{padding:15px;background:#070a10;gap:10px}
+.ai-compose input{border-radius:14px;padding:14px 16px;font-size:13px;background:#111824;border-color:#d7a74440}
+.ai-compose input:focus{box-shadow:0 0 0 3px #d7a74418}
+.ai-send{border-radius:13px;min-width:105px;font-size:13px;box-shadow:0 7px 20px #b9802030;transition:.2s}
+.ai-send:hover{filter:brightness(1.12);transform:translateY(-2px)}
+.ai-send:active{transform:scale(.97)}
+.ai-side{padding:20px}
+.ai-side h3{font-size:26px}
+.ai-group{border-top-color:#ffffff12}
+.ai-chip{border-radius:999px;padding:8px 11px;font-size:11px;transition:.2s}
+.ai-chip:hover{transform:translateY(-2px);background:#d7a74412}
+.ai-note{border-radius:13px;background:#d7a74408}
+.ai-footer{padding:12px}
+.ai-messages::-webkit-scrollbar{width:6px}
+.ai-messages::-webkit-scrollbar-thumb{background:#d7a74455;border-radius:20px}
+@media(max-width:800px){.ai-layout{grid-template-columns:1fr}.ai-messages{height:52vh;min-height:350px}.ai-side{order:2}}
+@media(max-width:480px){.ai-intro{padding:36px 0 24px}.ai-messages{padding:14px}.ai-compose{padding:10px}.ai-send{min-width:78px;padding:0 10px}.ai-msg{max-width:98%}}
+
+</style></head>
+<body class="ai-page"><div class="wrap">
+<header class="ai-top">
+ <div class="ai-brand"><img src="../images/logo.png" alt="نشان هیئت"><span><b>دستیار هوشمند هیئت</b><small>بیرق معظم مجانین الحسین</small></span></div>
+ <a class="ai-back" href="../index.html">← بازگشت به صفحه اصلی</a>
+</header>
+<section class="ai-intro"><span class="kicker">✦ خادم گفت‌وگوی محفل حسینی ✦</span><h1>هوش مصنوعی هیئت</h1><p>درباره هیئت، معارف دینی و پرسش‌های عمومی گفت‌وگو کن.</p></section>
+<main class="ai-layout">
+ <section class="ai-chat">
+  <div class="ai-head"><strong>✧ گفت‌وگو با دستیار</strong><span>آماده گفت‌وگو</span></div>
+  <div class="ai-messages" id="messages" aria-live="polite"><div class="ai-msg bot"><div class="ai-avatar">✧</div><div class="ai-bubble">سلام! من دستیار هوشمند بیرق معظم مجانین الحسین هستم. درباره هیئت، امام حسین (ع)، موضوعات دینی یا اطلاعات عمومی سؤالت رو بپرس.</div></div></div>
+  <form class="ai-compose" id="chatForm"><input id="question" type="text" autocomplete="off" placeholder="پیامت رو بنویس و Enter بزن..." aria-label="متن پیام"><button class="ai-send" id="sendBtn" type="submit">ارسال ←</button></form>
+ </section>
+ <aside class="ai-side"><h3>پرسش‌های پیشنهادی</h3><p>برای شروع روی یکی از پرسش‌ها بزن.</p>
+  <div class="ai-group"><h4>🏴 درباره هیئت</h4><div class="ai-chips" id="heyatChips"></div></div>
+  <div class="ai-group"><h4>🕌 دینی و مذهبی</h4><div class="ai-chips" id="religionChips"></div></div>
+  <div class="ai-group"><h4>✦ عمومی</h4><div class="ai-chips" id="generalChips"></div></div>
+  <div class="ai-note">بانک پرسش و پاسخ قابل توسعه است؛ برای افزودن اطلاعات تازه، آرایه knowledge در کد این صفحه را ویرایش کن.</div>
+ </aside>
+</main><div class="ai-footer">بیرق معظم مجانین الحسین · یا حسین (ع)</div>
+</div>
+<script>
+
+/* بانک پاسخ‌ها: برای توسعه، سؤال‌ها و جواب‌های جدید را به همین آرایه اضافه کنید. */
+const knowledge = [
+ // اطلاعات اختصاصی هیئت - بر اساس اطلاعاتی که مدیر ارائه کرده است
+ {q:["سلام","درود","سلام خوبی","سلام چطوری"],a:"سلام من دستیار هوش مصنوعی هیئت بیرق معظم مجانین الحسینم. چه سؤالی داری؟"},
+ {q:["خوبی","حالت چطوره"],a:"ممنونم، امیدوارم تو هم خوب و پرانرژی باشی!"},
+ {q:["بابا هیئت","بابا هیئت کیه","بابا هیئت بیرق معظم مجانین الحسین کیه","بابا هیئت مجانین الحسین کیه"],a:"بابا هیئت بیرق معظم مجانین الحسین علی طالب هست."},
+ {q:["فیلمبردار","فیلمبردار هیئت کیه","عکاس هیئت کیه"],a:"فیلمبردار هیئت: محمد عارف زارعه."},
+ {q:["مداحان هیئت","مداح هیئت کیه","مداحان هیئت کیا هستن","چه کسانی مداحی میکنن"],a:"مداحان هیئت: نوید اکبریان و ابوالفضل اخوندی."},
+ {q:["مراسم کیه","مراسمات","پوستر مراسم","زمان مراسم"],a:"برای اطلاع از جزئیات مراسم، پوستر را در بخش «مراسمات» ببین."},
+ {q:["سخنران","سخنران هیئت کیه","واعظ هیئت کیه"],a:"سخنران هیئت: شیخ هدایت."},
+ {q:["هیئت کی برگزار میشه","هیئت چه روزیه","جلسه هیئت کیه","جلسات هیئت چه زمانی است"],a:"مراسم هیئت پنجشنبه شب‌ها برگزار می‌شود."},
+ {q:["اسم هیئت چیه","نام هیئت","اسم کامل هیئت"],a:"بیرق معظم مجانین الحسین."},
+ {q:["هیئت کجاست","آدرس هیئت","نشانی هیئت"],a:"آدرس دقیق در اطلاعات فعلی من ثبت نشده است. لطفاً بخش اطلاع‌رسانی هیئت را بررسی کن."},
+ {q:["شماره تماس هیئت","راه ارتباطی هیئت","ارتباط با مدیر"],a:"شماره تماس در اطلاعات فعلی من ثبت نشده است."},
+
+ // پرسش‌های عمومی
+ {q:["اسمت چیه","تو کی هستی","معرفی خودت","چی هستی"],a:"من دستیار گفت‌وگوی هوشمند بیرق معظم مجانین الحسین هستم."},
+ {q:["چه کارهایی بلدی","چیکار میکنی","چه کمکی میکنی"],a:"می‌تونم به پرسش‌های ثبت‌شده درباره هیئت، اطلاعات عمومی و موضوعات دینی پاسخ بدم."},
+ {q:["ممنون","مرسی","تشکر","دمت گرم"],a:"خواهش می‌کنم! هر وقت خواستی سؤال بپرس. 🌹"},
+ {q:["خداحافظ","فعلا","بای","بدرود"],a:"خدانگهدار! به امید دیدار. 🌹"},
+ {q:["صبح بخیر"],a:"صبح تو هم بخیر! امیدوارم روز خوبی داشته باشی."},
+ {q:["شب بخیر"],a:"شب بخیر، خواب آرامی داشته باشی. 🌙"},
+ {q:["عشق چیست","عشق یعنی چی"],a:"عشق می‌تواند ترکیبی از علاقه، احترام، اعتماد، توجه و مسئولیت‌پذیری نسبت به دیگری باشد."},
+ {q:["دوستی چیست","دوست خوب چه ویژگی دارد"],a:"دوست خوب کسی است که قابل اعتماد باشد، به تو احترام بگذارد، در سختی‌ها کنارت بماند و صادقانه رفتار کند."},
+ {q:["موفقیت چیست","چگونه موفق شویم"],a:"موفقیت معمولاً با هدف روشن، برنامه‌ریزی، تمرین مداوم، یادگیری از اشتباه‌ها و صبر به دست می‌آید."},
+ {q:["هوش مصنوعی چیست","ai چیست"],a:"هوش مصنوعی شاخه‌ای از علوم رایانه است که سیستم‌هایی برای انجام کارهایی مانند فهم زبان، تشخیص الگو و تولید محتوا می‌سازد."},
+ {q:["برنامه نویسی چیست","کدنویسی چیست"],a:"برنامه‌نویسی یعنی نوشتن دستورهایی که رایانه برای انجام یک کار اجرا می‌کند."},
+ {q:["html چیست"],a:"HTML زبان نشانه‌گذاری برای ساختاردهی صفحات وب است؛ ظاهر صفحه معمولاً با CSS و رفتار آن با JavaScript ساخته می‌شود."},
+ {q:["css چیست"],a:"CSS برای طراحی ظاهر صفحات وب، مثل رنگ، اندازه، فاصله‌بندی و چیدمان استفاده می‌شود."},
+ {q:["جاوا اسکریپت چیست","javascript چیست"],a:"JavaScript زبان برنامه‌نویسی وب است که به صفحات امکان تعامل، واکنش به کلیک و تغییر محتوا می‌دهد."},
+ {q:["پایتخت ایران کجاست"],a:"پایتخت ایران تهران است."},
+ {q:["بزرگترین سیاره منظومه شمسی چیست"],a:"مشتری بزرگ‌ترین سیاره منظومه شمسی است."},
+ {q:["زمین چند قمر دارد","ماه زمین چیست"],a:"زمین یک قمر طبیعی شناخته‌شده دارد: ماه."},
+ {q:["آب چند درجه میجوشد","دمای جوش آب"],a:"آب خالص در فشار هوای استاندارد در حدود ۱۰۰ درجه سانتی‌گراد می‌جوشد؛ در ارتفاعات، این دما کمتر می‌شود."},
+ {q:["چرا آسمان آبی است"],a:"به‌دلیل پراکندگی نور خورشید در جو؛ نور آبی بیشتر از رنگ‌های با طول موج بلند پراکنده می‌شود."},
+ {q:["چگونه بهتر درس بخوانم","روش مطالعه"],a:"مطالعه را به بخش‌های کوتاه تقسیم کن، بعد از هر بخش از خودت سؤال بپرس، مرور فاصله‌دار داشته باش و خواب کافی را جدی بگیر."},
+ {q:["استرس دارم چیکار کنم","کاهش استرس"],a:"چند نفس آرام و عمیق بکش، کار را به قدم‌های کوچک تقسیم کن و کمی استراحت کن. اگر استرس شدید یا مداوم است، با فردی قابل اعتماد یا متخصص صحبت کن."},
+
+ // پرسش‌های دینی و امام حسین (ع)
+ {q:["امام حسین کیست","امام حسین علیه السلام کیست","امام سوم شیعیان کیست"],a:"امام حسین بن علی (ع)، فرزند امام علی (ع) و حضرت فاطمه (س)، سومین امام شیعیان است. ایشان در واقعه کربلا به شهادت رسیدند."},
+ {q:["امام حسین چه نسبتی با پیامبر دارد","نسب امام حسین"],a:"امام حسین (ع) نوه پیامبر اسلام حضرت محمد (ص) و فرزند حضرت علی (ع) و حضرت فاطمه (س) هستند."},
+ {q:["واقعه کربلا چیست","کربلا چه اتفاقی افتاد"],a:"واقعه کربلا در سال ۶۱ هجری قمری رخ داد؛ امام حسین (ع) و یارانشان در برابر حکومت یزید ایستادگی کردند و در روز عاشورا به شهادت رسیدند."},
+ {q:["عاشورا چه روزی است","روز عاشورا چیست"],a:"عاشورا روز دهم ماه محرم است و یادآور شهادت امام حسین (ع) و یاران ایشان در کربلاست."},
+ {q:["اربعین چیست","اربعین حسینی چه روزی است"],a:"اربعین در بیستم ماه صفر است و در فرهنگ شیعه یادآور چهلمین روز شهادت امام حسین (ع) است."},
+ {q:["چرا امام حسین قیام کرد","هدف قیام امام حسین چه بود"],a:"در نگاه رایج شیعه، قیام امام حسین (ع) برای مقابله با ظلم و انحراف، امر به معروف و نهی از منکر و زنده نگه‌داشتن ارزش‌های اسلامی بود."},
+ {q:["حضرت عباس کیست","ابوالفضل العباس کیست"],a:"حضرت ابوالفضل العباس (ع)، فرزند امام علی (ع) و از برادران امام حسین (ع) بودند. ایشان در کربلا پرچمدار سپاه امام حسین (ع) بودند."},
+ {q:["حضرت زینب کیست","زینب کبری کیست"],a:"حضرت زینب کبری (س)، دختر امام علی (ع) و حضرت فاطمه (س) و خواهر امام حسین (ع) بودند. ایشان پس از واقعه کربلا نقش مهمی در رساندن پیام آن داشتند."},
+ {q:["علی اکبر کیست","حضرت علی اکبر کیست"],a:"حضرت علی‌اکبر (ع) فرزند امام حسین (ع) بودند و در روز عاشورا در کربلا به شهادت رسیدند."},
+ {q:["علی اصغر کیست","حضرت علی اصغر کیست"],a:"حضرت علی‌اصغر (ع) در روایت مشهور، کودک شیرخوار امام حسین (ع) هستند که در واقعه کربلا به شهادت رسیدند."},
+ {q:["یاران امام حسین چند نفر بودند","تعداد شهدای کربلا"],a:"در منابع تاریخی درباره تعداد افراد و شهدای کربلا گزارش‌های متفاوتی وجود دارد؛ عدد مشهور در میان روایت‌های شیعی ۷۲ تن است."},
+ {q:["محرم چیست","ماه محرم چیست"],a:"محرم نخستین ماه تقویم قمری و از ماه‌های محترم در اسلام است. روز دهم آن، عاشورا و یادآور واقعه کربلاست."},
+ {q:["نماز چیست","نماز در اسلام"],a:"نماز از عبادت‌های اصلی اسلام است و مسلمانان در شبانه‌روز پنج نماز واجب می‌خوانند."},
+ {q:["وضو چگونه است","مراحل وضو"],a:"در فقه شیعه، وضو شامل شستن صورت، شستن دست راست و سپس دست چپ، و مسح جلوی سر و روی پاهاست. برای جزئیات دقیق، مطابق مرجع تقلیدت عمل کن."},
+ {q:["قرآن چیست","قرآن کریم چیست"],a:"قرآن کتاب آسمانی مسلمانان است که بر پیامبر اسلام حضرت محمد (ص) نازل شده است."},
+ {q:["سوره حمد چند آیه دارد","تعداد آیات سوره حمد"],a:"سوره حمد یا فاتحه‌الکتاب ۷ آیه دارد."},
+ {q:["قبله مسلمانان کجاست","قبله کجاست"],a:"قبله مسلمانان کعبه در شهر مکه است."},
+ {q:["شب قدر چیست","لیلة القدر چیست"],a:"شب قدر در ماه رمضان قرار دارد و در باور اسلامی شبی بسیار پرفضیلت است که قرآن از آن یاد می‌کند. زمان دقیق آن در میان شب‌های پایانی رمضان جست‌وجو می‌شود."},
+ {q:["پیامبر اسلام کیست","حضرت محمد کیست"],a:"حضرت محمد (ص) پیامبر اسلام و واپسین پیامبر در باور مسلمانان هستند."},
+ {q:["امام علی کیست","حضرت علی کیست"],a:"امام علی بن ابی‌طالب (ع)، پسرعمو و داماد پیامبر اسلام و نخستین امام در اعتقاد شیعه هستند."},
+ {q:["نهج البلاغه چیست"],a:"نهج‌البلاغه مجموعه‌ای از خطبه‌ها، نامه‌ها و سخنان منسوب به امام علی (ع) است که سید رضی آن را گردآوری کرده است."},
+ {q:["زیارت عاشورا چیست"],a:"زیارت عاشورا متنی زیارتی و دعایی در بزرگداشت امام حسین (ع) و یاران ایشان است که میان شیعیان جایگاه ویژه‌ای دارد."},
+ {q:["چرا برای امام حسین عزاداری میکنیم","فلسفه عزاداری امام حسین چیست"],a:"عزاداری برای امام حسین (ع) راهی برای زنده نگه‌داشتن یاد قیام کربلا، ابراز محبت به اهل‌بیت و یادآوری مفاهیمی مانند عدالت‌خواهی و ایستادگی در برابر ظلم است."},
+ {q:["تاسوعا چیست","روز تاسوعا"],a:"تاسوعا روز نهم ماه محرم است و در سنت شیعی با یاد حضرت عباس (ع) و واقعه کربلا گرامی داشته می‌شود."}
+];
+
+function normalize(s){
+ return s.toLocaleLowerCase("fa")
+  .replace(/[يى]/g,"ی").replace(/ك/g,"ک")
+  .replace(/[ۀة]/g,"ه").replace(/ؤ/g,"و")
+  .replace(/[؟?!،,.؛:()\[\]{}"'`ـ]/g," ")
+  .replace(/\s+/g," ").trim();
+}
+function similarity(a,b){
+ if(!a||!b)return 0;
+ if(a===b)return 1;
+ if(a.includes(b)||b.includes(a))return .93;
+ const stop=new Set(["چی","چیه","کیه","کجاست","هست","است","را","رو","از","به","در","با","برای","من","تو","این","آن","چه","چگونه"]);
+ const A=[...new Set(a.split(" ").filter(w=>w.length>1&&!stop.has(w)))];
+ const B=[...new Set(b.split(" ").filter(w=>w.length>1&&!stop.has(w)))];
+ if(!A.length||!B.length)return 0;
+ const overlap=A.filter(w=>B.includes(w)).length;
+ return overlap/Math.max(A.length,B.length);
+}
+const messages=document.getElementById("messages");
+const input=document.getElementById("question");
+function addMessage(text,who){
+ const row=document.createElement("div");row.className="ai-msg "+who;
+ const av=document.createElement("div");av.className="ai-avatar";av.textContent=who==="bot"?"✧":"●";
+ const bubble=document.createElement("div");bubble.className="ai-bubble";bubble.textContent=text;
+ row.append(av,bubble);messages.appendChild(row);messages.scrollTop=messages.scrollHeight;
+}
+function answer(raw){
+ const q=normalize(raw);let best=null,score=0;
+ for(const item of knowledge){
+  for(const phrase of item.q){
+   const s=similarity(q,normalize(phrase));
+   if(s>score){score=s;best=item;}
+  }
+ }
+ if(best&&score>=.5)return best.a;
+ return "هنوز پاسخ دقیقی برای این سؤال در اطلاعات من ثبت نشده. لطفاً سؤال رو با عبارت دیگه‌ای بپرس.";
+}
+const chatForm = document.getElementById("chatForm");
+const sendBtn = document.getElementById("sendBtn");
+let sending = false;
+
+function sendMessage(){
+ const value = input.value.trim();
+ if(!value || sending) return;
+ sending = true;
+
+ addMessage(value,"user");
+ input.value = "";
+ input.disabled = true;
+ if(sendBtn) sendBtn.disabled = true;
+
+ // پاسخ محلی؛ بدون درخواست شبکه و بدون وابستگی به دکمه‌های جانبی
+ window.setTimeout(() => {
+   addMessage(answer(value),"bot");
+   input.disabled = false;
+   if(sendBtn) sendBtn.disabled = false;
+   sending = false;
+   input.focus();
+ }, 160);
+}
+
+if(chatForm){
+ chatForm.addEventListener("submit", function(event){
+   event.preventDefault();
+   event.stopPropagation();
+   sendMessage();
+ });
+}
+if(sendBtn){
+ sendBtn.addEventListener("click", function(event){
+   // Submit event handles normal form clicks; this fallback covers unusual WebViews.
+   if(!chatForm || !chatForm.requestSubmit){
+     event.preventDefault();
+     sendMessage();
+   }
+ });
+}
+input.addEventListener("keydown", function(event){
+ if(event.key === "Enter" && !event.shiftKey){
+   event.preventDefault();
+   sendMessage();
+ }
+});
+const suggestions={
+ heyat:["بابا هیئت کیه؟","فیلمبردار هیئت کیه؟","مداحان هیئت کیا هستن؟","سخنران هیئت کیه؟","هیئت چه روزیه؟","مراسمات کجاست؟"],
+ religion:["امام حسین کیست؟","واقعه کربلا چیست؟","عاشورا چه روزی است؟","اربعین چیست؟","حضرت عباس کیست؟","زیارت عاشورا چیست؟"],
+ general:["هوش مصنوعی چیست؟","HTML چیست؟","پایتخت ایران کجاست؟","چطور بهتر درس بخونم؟","چرا آسمان آبی است؟"]
+};
+for(const [id,items] of Object.entries(suggestions)){
+ const parent=document.getElementById(id+"Chips");
+ items.forEach(label=>{
+  const button=document.createElement("button");button.className="ai-chip";button.type="button";button.textContent=label;
+  button.addEventListener("click",()=>{input.value=label;sendMessage();});
+  parent.appendChild(button);
+ });
+}
+
+</script></body></html>
